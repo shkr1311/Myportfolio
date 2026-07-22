@@ -115,9 +115,7 @@ export function NeuralNetwork({ isMobile = false }) {
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
-            count={positions.length / 3}
-            array={positions}
-            itemSize={3}
+            args={[positions, 3]}
           />
         </bufferGeometry>
         <pointsMaterial
@@ -134,9 +132,7 @@ export function NeuralNetwork({ isMobile = false }) {
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
-            count={linePositionsBuffer.length / 3}
-            array={linePositionsBuffer}
-            itemSize={3}
+            args={[linePositionsBuffer, 3]}
           />
         </bufferGeometry>
         <lineBasicMaterial

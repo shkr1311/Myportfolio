@@ -1,12 +1,24 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import * as Icons from "lucide-react";
+import { Code2, BarChart3, Brain, Database, Wrench, Search, TrendingUp, Briefcase, type LucideProps } from "lucide-react";
 import { techStack, coreSkills } from "@/data/supporting";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { cn } from "@/utils/cn";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { type ComponentType } from "react";
+
+const skillIconMap: Record<string, ComponentType<LucideProps>> = {
+  Code2,
+  BarChart3,
+  Brain,
+  Database,
+  Wrench,
+  Search,
+  TrendingUp,
+  Briefcase,
+};
 
 export function Skills() {
   const [activeCategory, setActiveCategory] = useState(techStack[0].category);
@@ -22,7 +34,7 @@ export function Skills() {
       <div className="mb-12 flex flex-wrap gap-2 md:gap-4">
         {techStack.map((group) => {
           const isActive = activeCategory === group.category;
-          const IconComponent = Icons[group.icon as keyof typeof Icons] as React.ElementType;
+          const IconComponent = skillIconMap[group.icon] || Code2;
           return (
             <button
               key={group.category}
@@ -81,7 +93,7 @@ export function Skills() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {coreSkills.map((skill, idx) => {
-          const IconComponent = Icons[skill.icon as keyof typeof Icons] as React.ElementType;
+          const IconComponent = skillIconMap[skill.icon] || Code2;
           return (
             <motion.div
               key={skill.title}

@@ -4,8 +4,17 @@ import { motion } from "framer-motion";
 import { certificates, achievements } from "@/data/supporting";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { GlassCard } from "@/components/ui/GlassCard";
-import * as Icons from "lucide-react";
-import { ExternalLink } from "lucide-react";
+import { Award, Trophy, BookOpen, Code, Shield, GraduationCap, ExternalLink, type LucideProps } from "lucide-react";
+import { type ComponentType } from "react";
+
+const iconMap: Record<string, ComponentType<LucideProps>> = {
+  Award,
+  Trophy,
+  BookOpen,
+  Code,
+  Shield,
+  GraduationCap,
+};
 
 export function Achievements() {
   return (
@@ -28,7 +37,7 @@ export function Achievements() {
             <GlassCard interactive className="h-full flex flex-col p-5 group hover:-translate-y-2">
               <div className="mb-4 flex items-center justify-between">
                 <span className="text-xs font-mono text-text-muted">{cert.date}</span>
-                <Icons.Award size={18} className="text-accent opacity-50 group-hover:opacity-100 transition-opacity" />
+                <Award size={18} className="text-accent opacity-50 group-hover:opacity-100 transition-opacity" />
               </div>
               <h3 className="font-heading text-lg font-bold text-white mb-2 leading-tight">{cert.title}</h3>
               <p className="text-sm text-accent-secondary mb-4 font-medium">{cert.issuer}</p>
@@ -56,7 +65,7 @@ export function Achievements() {
 
       <div className="grid gap-6 md:grid-cols-2">
         {achievements.map((achievement, idx) => {
-          const IconComponent = Icons[achievement.icon as keyof typeof Icons] as React.ElementType;
+          const IconComponent = iconMap[achievement.icon] || Award;
           // Highlight the hackathon winner with a golden theme
           const isGolden = achievement.category === "competition";
           

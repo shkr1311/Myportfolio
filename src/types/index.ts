@@ -36,7 +36,7 @@ export interface FloatingCard {
   id: string;
   type: "kpi" | "metric" | "chart" | "code";
   title: string;
-  value: string;
+  value?: string;
   change?: string;
   trend?: "up" | "down" | "neutral";
   code?: string;
@@ -81,6 +81,32 @@ export interface SocialLink {
   url: string;
   icon: string;
   label: string;
+}
+
+export interface Experience {
+  id: string;
+  role: string;
+  company: string;
+  location: string;
+  type: "internship" | "freelance" | "full-time" | "part-time" | "contract";
+  startDate: string;
+  endDate: string;
+  description: string;
+  highlights: string[];
+  techStack: string[];
+}
+
+export interface Skill {
+  name: string;
+  proficiency: number;
+  category: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  label: string;
+  icon: string;
+  skills: Skill[];
 }
 
 export type ProjectCategory = 

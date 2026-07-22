@@ -143,12 +143,12 @@ export const loadingLines: string[] = [
 export const aboutContent = {
   heading: "About Me",
   paragraphs: [
-    "Krishna Sharma is a passionate Data Analyst and aspiring Data Scientist with a strong foundation in Business Intelligence, Data Analytics, SQL, Python, Machine Learning, and Dashboard Development.",
-    "He enjoys transforming raw datasets into meaningful business insights that support smarter decision-making. He has practical experience working on analytics dashboards, machine learning projects, predictive models, and business applications using modern analytical tools.",
-    "He believes data tells stories, and his goal is to convert complex information into simple, actionable insights. He enjoys solving real-world business problems through visualization, analytics, automation, and machine learning.",
-    "He continuously learns emerging technologies and focuses on building scalable, data-driven solutions.",
+    "I am a passionate Data Analyst and aspiring Data Scientist with a strong foundation in Business Intelligence, Data Analytics, SQL, Python, Machine Learning, and Dashboard Development.",
+    "I thrive on transforming raw datasets into meaningful business insights that drive smarter, data-backed decision-making. I have hands-on experience building analytics dashboards, machine learning projects, predictive models, and scalable business applications using modern analytical tools.",
+    "I truly believe that data tells powerful stories, and my ultimate goal is to translate complex information into clear, simple, and actionable insights. I love tackling real-world business challenges head-on through visualization, analytics, automation, and machine learning.",
+    "I am constantly learning emerging technologies and pushing my boundaries to build scalable, high-impact data-driven solutions.",
   ],
-  careerGoal: "Become an exceptional Data Scientist capable of solving business problems at scale.",
+  careerGoal: "Become an exceptional Data Scientist capable of solving complex business problems at scale.",
   status: "Immediate Joiner",
 };
 
